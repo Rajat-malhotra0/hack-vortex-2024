@@ -166,18 +166,6 @@ Hack_vortex_2024/
 - Ensure `backend/uploads/` directory exists
 - Check file size (max 10MB per file)
 
-## Deployment
-
-### Backend (Railway/Render)
-1. Set all environment variables
-2. Whitelist server IP in MongoDB Atlas
-3. Deploy with start command: `npm start`
-
-### Frontend (Vercel/Netlify)
-1. Build: `npm run build`
-2. Set `REACT_APP_API_URL` to production backend URL
-3. Deploy the `build/` folder
-
 ## License
 
 MIT License
