@@ -15,16 +15,20 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    @apply bg-dark-950 text-gray-200 antialiased selection:bg-orange-500 selection:text-black;
+    @apply bg-dark-950 text-gray-200 antialiased selection:bg-orange-500 selection:text-black transition-colors duration-500;
   }
 
   /* Specific Landing Page Background */
   .landing-bg {
-    background-color: #050505;
+    @apply bg-gray-50 dark:bg-[#050505] transition-colors duration-500;
     /* Increased visibility: lighter dots (#333) */
-    background-image: radial-gradient(#333333 1.5px, transparent 1.5px);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1.5px, transparent 1.5px);
     background-size: 24px 24px;
     position: relative;
+  }
+  
+  .dark .landing-bg {
+    background-image: radial-gradient(#333333 1.5px, transparent 1.5px);
   }
   
   /* Vignette for Landing Page only */
@@ -36,13 +40,19 @@
     width: 100%;
     height: 100%;
     background: radial-gradient(circle at 50% 0%, rgba(255, 102, 0, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at center, transparent 0%, #050505 100%);
+                radial-gradient(circle at center, transparent 0%, #f9fafb 100%);
     pointer-events: none;
     z-index: 0;
+    transition: background 0.5s ease;
+  }
+
+  .dark .landing-bg::before {
+    background: radial-gradient(circle at 50% 0%, rgba(255, 102, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at center, transparent 0%, #050505 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight text-white;
+    @apply font-bold tracking-tight text-gray-900 dark:text-white transition-colors duration-500;
   }
 
   h1 { @apply text-4xl md:text-6xl; }
